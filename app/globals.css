@@ -1,26 +1,74 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =========================
+   NAVBAR – FITNESS WEBSITE
+   ========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+
+  background: linear-gradient(
+    90deg,
+    #3fa9f5,   /* blu chiaro */
+    #1e3a8a    /* blu scuro */
+  );
+}
+
+/* LOGO */
+.navbar__logo a {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a; /* blu molto scuro */
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* MENU */
+.navbar__menu ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+/* LINK */
+.navbar__menu a {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 4px 0;
+
+  transition: color 0.2s ease;
+}
+
+/* UNDERLINE MINIMAL HOVER */
+.navbar__menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #60a5fa; /* blu medio */
+
+  transition: width 0.25s ease;
+}
+
+.navbar__menu a:hover {
+  color: #60a5fa; /* blu medio */
+}
+
+.navbar__menu a:hover::after {
+  width: 100%;
+}
+
